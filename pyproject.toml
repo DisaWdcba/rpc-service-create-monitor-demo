@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rpc-service-create-monitor"
+version = "0.1.0"
+description = "Monitor Windows service creation and correlate SCM/RPC/event-log evidence."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "rpc-service-create-monitor contributors" }
+]
+keywords = [
+  "windows",
+  "rpc",
+  "scm",
+  "services",
+  "etw",
+  "incident-response",
+  "threat-hunting"
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Win32 (MS Windows)",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Security"
+]
+dependencies = [
+  "psutil>=5.9",
+  "pywin32>=306; platform_system == 'Windows'"
+]
+
+[project.urls]
+Homepage = "https://github.com/your-org/rpc-service-create-monitor"
+Issues = "https://github.com/your-org/rpc-service-create-monitor/issues"
+
+[project.scripts]
+rpc-service-monitor = "rpc_service_monitor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
